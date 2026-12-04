@@ -1,0 +1,85 @@
+name: Release Image
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  lint:
+    uses: ./.gitea/workflows/golangci-lint.yml
+
+  release:
+    needs: lint
+
+    runs-on: ubuntu-latest
+
+    container:
+      image: registry.private.com/caitun/ci-builder:1.0
+
+      volumes:
+        - /run/user/1002/podman/podman.sock:/var/run/docker.sock
+
+    env:
+      REGISTRY: registry.private.com
+      NAMESPACE: caitun
+      CONTAINER_HOST: unix:///var/run/docker.sock
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Prepare image metadata
+        run: |
+          IMAGE_NAME="${GITHUB_REPOSITORY##*/}"
+          IMAGE_NAME="${IMAGE_NAME,,}"
+          VERSION="${GITHUB_REF_NAME#v}"
+          IMAGE="${REGISTRY}/${NAMESPACE}/${IMAGE_NAME}"
+
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$ ]]; then
+            echo "Invalid version: $VERSION"
+            exit 1
+          fi
+
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+          echo "Release image: ${IMAGE}:${VERSION}"
+
+      - name: Login to ACR
+        env:
+          ACR_USERNAME: ${{ secrets.ACR_USERNAME }}
+          ACR_PASSWORD: ${{ secrets.ACR_PASSWORD }}
+        run: |
+          printf '%s' "$ACR_PASSWORD" | \
+            podman-remote login \
+              --username "$ACR_USERNAME" \
+              --password-stdin \
+              "$REGISTRY"
+
+      - name: Build image
+        run: |
+          podman-remote build \
+            --pull=missing \
+            --layers \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.version=${VERSION}" \
+            --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
+            -f Dockerfile \
+            -t "${IMAGE}:${VERSION}" \
+            .
+
+      - name: Publish image
+        run: |
+          podman-remote push "${IMAGE}:${VERSION}"
+
+      - name: Release summary
+        run: |
+          echo "Published: ${IMAGE}:${VERSION}"
+          echo "Commit: ${GITHUB_SHA}"
+
+      - name: Logout from ACR
+        if: always()
+        run: |
+          podman-remote logout "$REGISTRY"

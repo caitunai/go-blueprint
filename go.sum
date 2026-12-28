@@ -53,8 +53,8 @@ github.com/gin-contrib/cors v1.7.12 h1:WuCiIUi0ZLjYiFUqP+/5bHYMtjzSeIVvs7jw2qBkm
 github.com/gin-contrib/cors v1.7.12/go.mod h1:oNYQEiPpOdET8sYXxQPqXMoU7HJv4frcm8br19plLNU=
 github.com/gin-contrib/logger v1.2.13 h1:WDTFDB9mvQtuIako3+HH5mqhCGEcvYDuS6f7H9GYNeI=
 github.com/gin-contrib/logger v1.2.13/go.mod h1:agAxFDhSB6kZgvzv9G81flpvlTgWgidEVKgPARGgrB0=
-github.com/gin-contrib/requestid v1.0.10 h1:hUdeEkQfczVxxgHNk3gQa84NuajbFAgqMgTvJhs4JP0=
-github.com/gin-contrib/requestid v1.0.10/go.mod h1:JbdgaCqXVhLKvbDtzQwj1nIT8C1QIj8AE0J4bzPrwZI=
+github.com/gin-contrib/requestid v1.0.11 h1:vZ0n/zJYENArvwzcYqtY+54WtiJVNu5c92MTef3OOR0=
+github.com/gin-contrib/requestid v1.0.11/go.mod h1:TfyZM1eRv1CHquh/qdyU0ovcOXMwnINxFi5f64ouUG0=
 github.com/gin-contrib/sse v1.2.1 h1:VAN6YEQlc6DbKmGYzSHZ72JWk5fp4gZaDwie4+bXx7s=
 github.com/gin-contrib/sse v1.2.1/go.mod h1:9ivB3pROCxcwnwHvAoYaHLwNQMGmzCjgriA04TuNIAc=
 github.com/gin-gonic/gin v1.12.0 h1:b3YAbrZtnf8N//yjKeU2+MQsh2mY5htkZidOM7O0wG8=

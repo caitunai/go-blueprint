@@ -10,7 +10,7 @@ require (
 	github.com/ThreeDotsLabs/watermill-redisstream v1.4.5
 	github.com/gin-contrib/cors v1.7.12
 	github.com/gin-contrib/logger v1.2.13
-	github.com/gin-contrib/requestid v1.0.10
+	github.com/gin-contrib/requestid v1.0.11
 	github.com/gin-gonic/gin v1.12.0
 	github.com/go-redis/cache/v9 v9.0.0
 	github.com/go-resty/resty/v2 v2.17.2
